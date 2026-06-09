@@ -1,0 +1,13 @@
+[install]
+# Workspaces resolve to packages/*
+linker = "hoisted"
+
+[test]
+# Only discover our own suites (avoid scanning node_modules and _references).
+root = "packages"
+
+# Coverage is opt-in via `bun run test:coverage` (passes --coverage). When it is
+# collected, enforce these thresholds and emit both a terminal table and lcov.
+coverageThreshold = { line = 0.95, function = 0.90 }
+coverageReporter = ["text", "lcov"]
+coverageSkipTestFiles = true

@@ -1,0 +1,12 @@
+node_modules/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.bun-queue/
+dist/
+coverage/
+*.log
+.DS_Store
+
+# Reference codebases analyzed during design — not published
+_references/

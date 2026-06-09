@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "paths": {
+      "@bun-queue/core": ["./packages/core/src/index.ts"],
+      "@bun-queue/core/driver": ["./packages/core/src/driver/driver.ts"],
+      "@bun-queue/core/conformance": ["./packages/core/src/driver/conformance.ts"]
+    }
+  },
+  "include": ["packages/*/src/**/*.ts"]
+}

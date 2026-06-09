@@ -1,0 +1,60 @@
+{
+  "name": "@bun-queue/core",
+  "version": "0.1.0",
+  "description": "Bun-native job queue engine — zero-config bun:sqlite by default, scales to Bun.redis. The core of bun-queue.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "bun": "./src/index.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./driver": {
+      "types": "./dist/driver/driver.d.ts",
+      "bun": "./src/driver/driver.ts",
+      "import": "./dist/driver/driver.js",
+      "default": "./dist/driver/driver.js"
+    },
+    "./conformance": {
+      "types": "./dist/driver/conformance.d.ts",
+      "bun": "./src/driver/conformance.ts",
+      "import": "./dist/driver/conformance.js",
+      "default": "./dist/driver/conformance.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "bun build src/index.ts src/driver/driver.ts src/driver/conformance.ts --target=bun --format=esm --outdir dist --external croner --external @standard-schema/spec && tsc -p tsconfig.build.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "bun": ">=1.1"
+  },
+  "dependencies": {
+    "croner": "^8"
+  },
+  "peerDependencies": {
+    "@standard-schema/spec": "*"
+  },
+  "peerDependenciesMeta": {
+    "@standard-schema/spec": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "queue",
+    "job-queue",
+    "bun",
+    "sqlite",
+    "redis",
+    "task-queue",
+    "background-jobs"
+  ],
+  "license": "MIT"
+}
